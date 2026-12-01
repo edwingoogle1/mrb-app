@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example.mrb</groupId>
+    <artifactId>mrb-parent</artifactId>
+    <version>1.0.0</version> <!-- a RELEASED parent -->
+    <relativePath/>          <!-- don't look in ../ : always resolve from a repository -->
+  </parent>
+
+  <artifactId>mrb-app</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <name>MRB :: App</name>
+
+  <properties>
+    <!--
+      The app pins RELEASES of its direct dependencies.
+      mrb-common is NOT listed: it arrives transitively via mrb-greeting's POM
+      (mrb-greeting 1.0.0 says it needs mrb-common 1.0.0).
+    -->
+    <mrb-greeting.version>1.0.0</mrb-greeting.version>
+  </properties>
+
+  <!--
+    Where to DOWNLOAD released mrb-* artifacts (including the parent POM itself,
+    which is why this can't live only in the parent). '*' = any repo of the owner.
+    Credentials for server id "github" come from ~/.m2/settings.xml (or CI).
+  -->
+  <repositories>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/__GITHUB_OWNER__/*</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.example.mrb</groupId>
+      <artifactId>mrb-greeting</artifactId>
+      <version>${mrb-greeting.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Build one runnable "fat" jar containing the app + all its dependencies. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <shadedArtifactAttached>true</shadedArtifactAttached>
+              <shadedClassifierName>all</shadedClassifierName>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>com.example.mrb.app.App</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
