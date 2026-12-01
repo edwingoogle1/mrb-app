@@ -21,7 +21,7 @@
       mrb-common is NOT listed: it arrives transitively via mrb-greeting's POM
       (mrb-greeting 1.0.0 says it needs mrb-common 1.0.0).
     -->
-    <mrb-greeting.version>1.0.0</mrb-greeting.version>
+    <mrb-greeting.version>1.0.2</mrb-greeting.version>
   </properties>
 
   <!--
